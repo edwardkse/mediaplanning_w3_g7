@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study: Samsung &amp; TikTok at IFA 2025</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --primary: #1428a0; /* Samsung Blue */
+      --primary-light: #e8ecff;
+      --accent: #fe2c55; /* TikTok Accent */
+      --accent-secondary: #25f4ee;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --warning-bg: #fffbeb;
+      --warning: #d97706;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    /* Header & Hero */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1428a0 65%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 40px 20px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(37, 244, 238, 0.25) 0%, rgba(254, 44, 85, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+    }
+
+    .badge.tiktok {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      line-height: 1.25;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    header p.subtitle {
+      color: #cbd5e1;
+      max-width: 720px;
+      font-size: 1.02rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-tabs {
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 10px 0;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: currentColor;
+      font-size: 0.75rem;
+    }
+
+    .tab-num span {
+      color: #fff;
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      padding-top: 28px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 14px;
+    }
+
+    /* Strategy Pillars Interactive Selector */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .pillar-card {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #f8fafc;
+      text-align: left;
+    }
+
+    .pillar-card:hover {
+      border-color: #94a3b8;
+      background: #fff;
+    }
+
+    .pillar-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .pillar-icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .pillar-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+
+    .pillar-detail-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 18px 20px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 12px;
+    }
+
+    /* Metrics Dashboard */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .filter-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .kpi-card.dimmed {
+      opacity: 0.35;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--primary);
+    }
+
+    .kpi-card.accent::before {
+      background: var(--accent);
+    }
+
+    .kpi-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .kpi-value {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .kpi-card.accent .kpi-value {
+      color: var(--accent);
+    }
+
+    .kpi-label {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Brand Lift Table & Bars */
+    .lift-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+    }
+
+    .lift-table th, .lift-table td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lift-table th {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: #f8fafc;
+    }
+
+    .bar-wrap {
+      background: #e2e8f0;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 240px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #3b82f6);
+      border-radius: 999px;
+    }
+
+    /* Interactive Simulator Box */
+    .sim-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+
+    .slider-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin: 12px 0;
+    }
+
+    .slider-row input[type="range"] {
+      flex: 1;
+      min-width: 200px;
+      accent-color: var(--primary);
+    }
+
+    .sim-output {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .sim-stat {
+      background: #fff;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .sim-stat span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .sim-stat strong {
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    /* Discussion Workbook */
+    .question-card {
+      border-left: 4px solid var(--primary);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .sub-questions {
+      margin: 12px 0 16px 20px;
+    }
+
+    .sub-questions li {
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    textarea.student-input {
+      width: 100%;
+      min-height: 110px;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+      transition: border-color 0.2s;
+    }
+
+    textarea.student-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 40, 160, 0.1);
+    }
+
+    .q-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border-color: #cbd5e1;
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #0f1f7a;
+    }
+
+    .save-status {
+      font-size: 0.8rem;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    /* Quiz Section */
+    .quiz-item {
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: 0.15s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #eef2ff;
+      border-color: #a5b4fc;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+
+    .quiz-feedback {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--success-bg);
+      color: #065f46;
+    }
+
+    .quiz-feedback.no {
+      background: #fef2f2;
+      color: #991b1b;
+    }
+
+    .score-banner {
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    @media print {
+      .nav-bar, .toolbar, .btn, .sim-box, #tab-quiz {
+        display: none !important;
+      }
+      .section {
+        display: block !important;
+      }
+      body {
+        background: #fff;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">CASE STUDY</span>
+      </div>
+      <h1>How TikTok Helped Samsung Drive 250M Impressions and 8× Footfall During IFA 2025</h1>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="container">
+      <div class="nav-tabs" role="tablist">
+        <button class="tab-btn active" onclick="switchTab('overview', this)" role="tab">
+          <span class="tab-num"><span>1</span></span> Background &amp; Strategy
+        </button>
+        <button class="tab-btn" onclick="switchTab('results', this)" role="tab">
+          <span class="tab-num"><span>2</span></span> Campaign Results &amp; Data
+        </button>
+        <button class="tab-btn" onclick="switchTab('workbook', this)" role="tab">
+          <span class="tab-num"><span>3</span></span> Group Discussion
+        </button>
+        <button class="tab-btn" onclick="switchTab('quiz', this)" role="tab">
+          <span class="tab-num"><span>4</span></span> Quick Knowledge Check
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- SECTION 1: BACKGROUND & STRATEGY -->
+    <section id="tab-overview" class="section active">
+      <div class="card">
+        <h2>Campaign Background: Samsung at IFA 2025</h2>
+        <p>In <strong>September 2025</strong>, Samsung participated in <strong>IFA</strong>, one of the world’s largest consumer electronics and home appliances trade exhibitions, held in <strong>Berlin, Germany</strong>.</p>
+        <p><strong>Core Objective:</strong> Samsung wanted to strengthen its brand relevance and product visibility—particularly among <strong>younger audiences</strong>—by turning physical exhibition experiences into scalable digital content that could reach millions beyond the convention center.</p>
+        <p style="margin-bottom:0;"><a href="https://ads.tiktok.com/business/en-US/inspiration/samsung-case-study" target="_blank" rel="noopener noreferrer" style="display:inline-flex; align-items:center; gap:6px; color:var(--primary); font-weight:600; text-decoration:none; background:var(--primary-light); padding:8px 14px; border-radius:8px; margin-top:4px;">🔗 View Official TikTok Business Case Study ↗</a></p>
+      </div>
+
+      <div class="card">
+        <h2>The 5-Pillar Omnichannel Strategy</h2>
+        <p>Rather than relying solely on traditional trade show booths and static signage, Samsung integrated five interactive elements. <strong>Click each pillar below to explore its role in the campaign:</strong></p>
+
+        <div class="pillar-grid" id="pillarGrid">
+          <div class="pillar-card selected" onclick="selectPillar(0, this)">
+            <span class="pillar-icon">🏢</span>
+            <div class="pillar-title">1. Physical Brand Activation</div>
+          </div>
+          <div class="pillar-card" onclick="selectPillar(1, this)">
+            <span class="pillar-icon">🎬</span>
+            <div class="pillar-title">2. TikTok Creator Content</div>
+          </div>
+          <div class="pillar-card" onclick="selectPillar(2, this)">
+            <span class="pillar-icon">🔴</span>
+            <div class="pillar-title">3. TikTok LIVE &amp; Livestreams</div>
+          </div>
+          <div class="pillar-card" onclick="selectPillar(3, this)">
+            <span class="pillar-icon">📱</span>
+            <div class="pillar-title">4. User-Generated Content (UGC)</div>
+          </div>
+          <div class="pillar-card" onclick="selectPillar(4, this)">
+            <span class="pillar-icon">🛍️</span>
+            <div class="pillar-title">5. TikTok Shop Integration</div>
+          </div>
+        </div>
+
+        <div class="pillar-detail-box" id="pillarDetail">
+          <h3>1. Physical Brand Activation at the Exhibition</h3>
+          <p style="margin-bottom:0;">Samsung designed interactive "AI Home" and SmartThings showcase zones at IFA Berlin that encouraged attendees to test products hands-on, capture shareable moments, and experience live demos in person.</p>
+        </div>
+      </div>
+
+      <div style="text-align: right;">
+        <button class="btn btn-primary" onclick="document.querySelectorAll('.tab-btn')[1].click()">Next: Explore Campaign Results →</button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CAMPAIGN RESULTS & DATA -->
+    <section id="tab-results" class="section">
+      <div class="card">
+        <h2>Campaign Results: What Did Samsung Achieve?</h2>
+        <p>According to TikTok’s published business case study, Samsung’s integrated IFA 2025 campaign delivered measurable impact across reach, engagement, offline footfall, and brand perception.</p>
+
+        <div class="filter-bar">
+          <span style="font-size:0.85rem; font-weight:600; align-self:center; margin-right:4px;">Filter by Marketing Funnel Stage:</span>
+          <button class="filter-chip active" onclick="filterMetrics('all', this)">All Metrics</button>
+          <button class="filter-chip" onclick="filterMetrics('awareness', this)">Top of Funnel (Awareness)</button>
+          <button class="filter-chip" onclick="filterMetrics('engagement', this)">Mid Funnel (Engagement &amp; Consideration)</button>
+          <button class="filter-chip" onclick="filterMetrics('action', this)">Bottom Funnel (Action &amp; Intent)</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card" data-stage="awareness">
+            <span class="kpi-tag">Reach &amp; Visibility</span>
+            <div class="kpi-value">250M</div>
+            <div class="kpi-label">Impressions</div>
+            <div class="kpi-sub">Generated within seven days</div>
+          </div>
+
+          <div class="kpi-card accent" data-stage="action">
+            <span class="kpi-tag">Offline Conversion</span>
+            <div class="kpi-value">8×</div>
+            <div class="kpi-label">Booth Foot Traffic</div>
+            <div class="kpi-sub">Eightfold increase in booth visitors</div>
+          </div>
+
+          <div class="kpi-card accent" data-stage="engagement">
+            <span class="kpi-tag">Community Participation</span>
+            <div class="kpi-value">1,100%</div>
+            <div class="kpi-label">UGC Growth</div>
+            <div class="kpi-sub">Increase in user-generated content</div>
+          </div>
+
+          <div class="kpi-card" data-stage="awareness">
+            <span class="kpi-tag">Brand Lift Study</span>
+            <div class="kpi-value">+24%</div>
+            <div class="kpi-label">Ad Recall Lift</div>
+            <div class="kpi-sub">Brand Lift Study result</div>
+          </div>
+        </div>
+
+        <h3>Additional Brand Lift Study Results</h3>
+        <p style="font-size:0.9rem; color:var(--muted);">Brand Lift Studies compare a test group (exposed to the TikTok campaign) against a control group (not exposed) via randomized surveys.</p>
+
+        <table class="lift-table">
+          <thead>
+            <tr>
+              <th>Measurement</th>
+              <th>Funnel Stage</th>
+              <th>Reported Improvement</th>
+              <th>Visual Scale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-stage="awareness">
+              <td><strong>Brand Awareness</strong></td>
+              <td>Awareness</td>
+              <td><strong style="color:var(--primary);">+20%</strong></td>
+              <td>
+                <div class="bar-wrap"><div class="bar-fill" style="width: 83%;"></div></div>
+              </td>
+            </tr>
+            <tr data-stage="engagement">
+              <td><strong>Brand Attitude</strong></td>
+              <td>Consideration</td>
+              <td><strong style="color:var(--primary);">+7%</strong></td>
+              <td>
+                <div class="bar-wrap"><div class="bar-fill" style="width: 29%;"></div></div>
+              </td>
+            </tr>
+            <tr data-stage="action">
+              <td><strong>Purchase Intent</strong></td>
+              <td>Conversion Intent</td>
+              <td><strong style="color:var(--primary);">+5%</strong></td>
+              <td>
+                <div class="bar-wrap"><div class="bar-fill" style="width: 21%;"></div></div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="text-align: right;">
+        <button class="btn btn-primary" onclick="document.querySelectorAll('.tab-btn')[2].click()">Next: Group 1 Discussion Questions →</button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: GROUP 1 WORKBOOK -->
+    <section id="tab-workbook" class="section">
+      <div class="toolbar">
+        <div>
+          <strong>Group 1: Understanding the Measurements</strong>
+          <div style="font-size:0.85rem; color:var(--muted);">Your notes are saved automatically in your browser.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="copyAllAnswers()">📋 Copy All Responses</button>
+          <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Save PDF</button>
+        </div>
+      </div>
+
+      <!-- QUESTION 1 -->
+      <div class="card question-card">
+        <div class="q-header">
+          <div>
+            <h3>Question 1: Understanding Impressions</h3>
+            <p style="margin-bottom:0; color:var(--muted);">Samsung generated <strong>250 million impressions</strong> within seven days.</p>
+          </div>
+          <span class="q-badge">Metric: Impressions vs. Reach</span>
+        </div>
+
+        <ol class="sub-questions">
+          <li>What does this figure tell us about the campaign?</li>
+          <li>Does 250 million impressions mean 250 million different people saw Samsung's advertisements?</li>
+          <li>What is the difference between impressions and reach?</li>
+        </ol>
+
+        <!-- Interactive Simulator for Q1 -->
+        <div class="sim-box">
+          <div style="font-weight:700; font-size:0.9rem; margin-bottom:4px;">🔬 Interactive Concept Explorer: Impressions vs. Reach</div>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:8px;">Adjust the average ad frequency (how many times each viewer saw Samsung's content) to see how <strong>250,000,000 impressions</strong> translates into unique <strong>Reach</strong>:</p>
+          <div class="slider-row">
+            <label for="freqSlider" style="font-size:0.88rem; font-weight:600;">Avg. Views per Person (Frequency): <span id="freqVal" style="color:var(--primary);">2.5×</span></label>
+            <input type="range" id="freqSlider" min="1" max="10" step="0.5" value="2.5" oninput="updateReachSim(this.value)" />
+          </div>
+          <div class="sim-output">
+            <div class="sim-stat">
+              <span>Total Impressions</span>
+              <strong>250,000,000</strong>
+            </div>
+            <div class="sim-stat">
+              <span>Estimated Unique Reach</span>
+              <strong id="reachVal">100,000,000 people</strong>
+            </div>
+            <div class="sim-stat">
+              <span>Formula</span>
+              <strong style="font-size:0.95rem; color:var(--text);">Reach = Impressions ÷ Frequency</strong>
+            </div>
+          </div>
+        </div>
+
+        <textarea class="student-input" id="ans-q1" placeholder="Write your group's discussion notes for Question 1 here..." oninput="saveAnswer('q1', this.value)"></textarea>
+        <div class="q-actions">
+          <span class="save-status" id="status-q1"></span>
+        </div>
+      </div>
+
+      <!-- QUESTION 2 -->
+      <div class="card question-card">
+        <div class="q-header">
+          <div>
+            <h3>Question 2: Understanding Engagement</h3>
+            <p style="margin-bottom:0; color:var(--muted);">Samsung reported an <strong>1,100% increase</strong> in user-generated content.</p>
+          </div>
+          <span class="q-badge">Metric: UGC &amp; Engagement</span>
+        </div>
+
+        <ol class="sub-questions">
+          <li>What is user-generated content (UGC)?</li>
+          <li>Why is UGC an important measurement for a brand?</li>
+          <li>Does an increase in UGC necessarily mean consumers will purchase Samsung products?</li>
+        </ol>
+
+        <textarea class="student-input" id="ans-q2" placeholder="Write your group's discussion notes for Question 2 here..." oninput="saveAnswer('q2', this.value)"></textarea>
+        <div class="q-actions">
+          <span class="save-status" id="status-q2"></span>
+        </div>
+      </div>
+
+      <!-- QUESTION 3 -->
+      <div class="card question-card">
+        <div class="q-header">
+          <div>
+            <h3>Question 3: Understanding Brand Awareness</h3>
+            <p style="margin-bottom:0; color:var(--muted);">The Brand Lift Study reported a <strong>20% lift in brand awareness</strong> and a <strong>24% lift in ad recall</strong>.</p>
+          </div>
+          <span class="q-badge">Metric: Brand Lift Study</span>
+        </div>
+
+        <ol class="sub-questions">
+          <li>What is the difference between brand awareness and ad recall?</li>
+          <li>Why should Samsung measure these outcomes instead of relying only on impressions?</li>
+          <li>How can a brand determine whether consumers actually remember its advertisements?</li>
+        </ol>
+
+        <textarea class="student-input" id="ans-q3" placeholder="Write your group's discussion notes for Question 3 here..." oninput="saveAnswer('q3', this.value)"></textarea>
+        <div class="q-actions">
+          <span class="save-status" id="status-q3"></span>
+        </div>
+      </div>
+
+      <!-- QUESTION 4 -->
+      <div class="card question-card">
+        <div class="q-header">
+          <div>
+            <h3>Question 4: Understanding Consumer Behaviour</h3>
+            <p style="margin-bottom:0; color:var(--muted);">Samsung achieved an <strong>eightfold (8×) increase</strong> in booth foot traffic.</p>
+          </div>
+          <span class="q-badge">Metric: Online-to-Offline (O2O)</span>
+        </div>
+
+        <ol class="sub-questions">
+          <li>Why is this measurement important?</li>
+          <li>What does it tell us about the relationship between online advertising and offline consumer behaviour?</li>
+          <li>Does increased booth traffic automatically translate into product purchases?</li>
+        </ol>
+
+        <textarea class="student-input" id="ans-q4" placeholder="Write your group's discussion notes for Question 4 here..." oninput="saveAnswer('q4', this.value)"></textarea>
+        <div class="q-actions">
+          <span class="save-status" id="status-q4"></span>
+        </div>
+      </div>
+
+      <!-- QUESTION 5 -->
+      <div class="card question-card">
+        <div class="q-header">
+          <div>
+            <h3>Question 5: Evaluating Campaign Effectiveness</h3>
+            <p style="margin-bottom:0; color:var(--muted);">The campaign also reported a <strong>5% lift in purchase intent</strong>.</p>
+          </div>
+          <span class="q-badge">Metric: Intent vs. Revenue</span>
+        </div>
+
+        <ol class="sub-questions">
+          <li>What does purchase intent tell us?</li>
+          <li>Is purchase intent the same as an actual purchase?</li>
+          <li>What additional measurements should Samsung collect to determine whether the campaign generated sales?</li>
+        </ol>
+
+        <textarea class="student-input" id="ans-q5" placeholder="Write your group's discussion notes for Question 5 here..." oninput="saveAnswer('q5', this.value)"></textarea>
+        <div class="q-actions">
+          <span class="save-status" id="status-q5"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: QUICK KNOWLEDGE CHECK QUIZ -->
+    <section id="tab-quiz" class="section">
+      <div class="card">
+        <div class="score-banner">
+          <span>Quick Concept Check (5 Questions)</span>
+          <span id="quizScore">Score: 0 / 5</span>
+        </div>
+
+        <div id="quizContainer"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // 1. Navigation Tabs
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // 2. Strategy Pillars Data
+    const pillars = [
+      {
+        title: "1. Physical Brand Activation at the Exhibition",
+        desc: "Samsung designed interactive 'AI Home' and SmartThings showcase zones at IFA Berlin that encouraged attendees to test products hands-on, capture shareable moments, and experience live demos in person."
+      },
+      {
+        title: "2. TikTok Creator Content",
+        desc: "Samsung partnered with tech and lifestyle TikTok creators to produce relatable, fast-paced short videos showcasing product features in authentic ways that resonated with younger audiences."
+      },
+      {
+        title: "3. TikTok LIVE & Livestream Activities",
+        desc: "Real-time livestreams broadcasted the energy of the Berlin exhibition floor globally, allowing remote viewers to ask questions and experience product unveilings live."
+      },
+      {
+        title: "4. User-Generated Content (UGC)",
+        desc: "Visitors and online fans created their own videos, reactions, and reviews around Samsung's IFA showcase—driving a massive 1,100% surge in organic peer-to-peer content."
+      },
+      {
+        title: "5. TikTok Shop Integration",
+        desc: "By linking product discovery directly to TikTok Shop, Samsung shortened the customer journey—enabling viewers to move seamlessly from watching a demo to exploring purchase options."
+      }
+    ];
+
+    function selectPillar(index, el) {
+      document.querySelectorAll('.pillar-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      const detail = document.getElementById('pillarDetail');
+      detail.innerHTML = `<h3>${pillars[index].title}</h3><p style="margin-bottom:0;">${pillars[index].desc}</p>`;
+    }
+
+    // 3. Metrics Funnel Filter
+    function filterMetrics(stage, btn) {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.kpi-card').forEach(card => {
+        if (stage === 'all' || card.dataset.stage === stage) {
+          card.classList.remove('dimmed');
+        } else {
+          card.classList.add('dimmed');
+        }
+      });
+
+      document.querySelectorAll('.lift-table tbody tr').forEach(row => {
+        if (stage === 'all' || row.dataset.stage === stage) {
+          row.style.opacity = '1';
+        } else {
+          row.style.opacity = '0.3';
+        }
+      });
+    }
+
+    // 4. Impressions vs Reach Simulator
+    function updateReachSim(freq) {
+      const f = parseFloat(freq);
+      document.getElementById('freqVal').textContent = f.toFixed(1) + '×';
+      const reach = Math.round(250000000 / f);
+      document.getElementById('reachVal').textContent = reach.toLocaleString() + ' people';
+    }
+
+    // 5. Workbook LocalStorage Auto-Save
+    function saveAnswer(qKey, value) {
+      localStorage.setItem('samsung_ifa_' + qKey, value);
+      const status = document.getElementById('status-' + qKey);
+      status.textContent = '✓ Saved';
+      setTimeout(() => { status.textContent = ''; }, 1500);
+    }
+
+    function copyAllAnswers() {
+      const questions = [
+        "Question 1: Understanding Impressions",
+        "Question 2: Understanding Engagement (UGC)",
+        "Question 3: Understanding Brand Awareness & Ad Recall",
+        "Question 4: Understanding Consumer Behaviour (Foot Traffic)",
+        "Question 5: Evaluating Campaign Effectiveness (Purchase Intent)"
+      ];
+      let output = "SAMSUNG IFA 2025 CASE STUDY - GROUP 1 RESPONSES\n================================================\n\n";
+      for (let i = 1; i <= 5; i++) {
+        const val = document.getElementById('ans-q' + i).value.trim() || "(No response entered yet)";
+        output += `${questions[i-1]}\n${val}\n\n------------------------------------------------\n\n`;
+      }
+      navigator.clipboard.writeText(output).then(() => {
+        alert("All responses copied to clipboard! You can now paste them into your document or LMS.");
+      });
+    }
+
+    // Load saved answers on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      for (let i = 1; i <= 5; i++) {
+        const saved = localStorage.getItem('samsung_ifa_q' + i);
+        if (saved) {
+          document.getElementById('ans-q' + i).value = saved;
+        }
+      }
+      renderQuiz();
+    });
+
+    // 6. Quiz Data & Logic
+    const quizData = [
+      {
+        q: "1. If Samsung generated 250 million impressions in 7 days, what does that definitely mean?",
+        options: [
+          "250 million unique individuals bought a Samsung device.",
+          "Samsung's campaign content was displayed on screens 250 million times (including repeat views).",
+          "250 million people visited Samsung's booth in Berlin."
+        ],
+        answer: 1,
+        explanation: "Impressions count total ad displays/views, including multiple views by the same person."
+      },
+      {
+        q: "2. Which result demonstrates the strongest 'Online-to-Offline' (O2O) impact of the TikTok campaign?",
+        options: [
+          "8× increase in booth foot traffic at IFA Berlin",
+          "+20% lift in brand awareness",
+          "250M impressions within seven days"
+        ],
+        answer: 0,
+        explanation: "An eightfold increase in physical booth visitors shows online TikTok engagement directly drove real-world footfall."
+      },
+      {
+        q: "3. What is the key difference between Brand Awareness (+20%) and Ad Recall (+24%)?",
+        options: [
+          "Brand awareness measures sales revenue; ad recall measures booth visits.",
+          "Brand awareness measures recognition of Samsung as a brand; ad recall measures whether consumers specifically remember seeing Samsung's ads.",
+          "They are two different names for the exact same metric."
+        ],
+        answer: 1,
+        explanation: "Ad recall specifically tracks memory of the advertisement itself, whereas brand awareness tracks broader recognition of the brand."
+      },
+      {
+        q: "4. Why is the 1,100% growth in User-Generated Content (UGC) valuable for Samsung?",
+        options: [
+          "It guarantees that 1,100% more phones were sold.",
+          "It provides authentic peer-to-peer social proof and amplifies brand visibility organically.",
+          "It eliminates the need for Samsung to design physical booths."
+        ],
+        answer: 1,
+        explanation: "Consumers view peer-created content as more authentic and trustworthy than traditional brand ads."
+      },
+      {
+        q: "5. Why is a +5% lift in Purchase Intent NOT sufficient on its own to prove final sales ROI?",
+        options: [
+          "Because stated intent does not always convert into an actual purchase (the 'say-do' gap).",
+          "Because purchase intent only measures competitor sales.",
+          "Because TikTok Shop cannot track any user clicks."
+        ],
+        answer: 0,
+        explanation: "Purchase intent measures willingness to buy, so Samsung must still track actual sales conversions, promo redemptions, and TikTok Shop orders."
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = quizData.map((item, idx) => `
+        <div class="quiz-item" id="qitem-${idx}">
+          <div style="font-weight:700; margin-bottom:6px;">${item.q}</div>
+          <div class="options-list">
+            ${item.options.map((opt, oIdx) => `
+              <button class="option-btn" onclick="checkQuiz(${idx}, ${oIdx}, this)">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="qfb-${idx}"></div>
+        </div>
+      `).join('');
+    }
+
+    function checkQuiz(qIdx, oIdx, btn) {
+      if (answered.has(qIdx)) return;
+      answered.add(qIdx);
+
+      const item = quizData[qIdx];
+      const parent = document.getElementById('qitem-' + qIdx);
+      const buttons = parent.querySelectorAll('.option-btn');
+      const fb = document.getElementById('qfb-' + qIdx);
+
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.answer) b.classList.add('correct');
+      });
+
+      if (oIdx === item.answer) {
+        score++;
+        fb.className = 'quiz-feedback show ok';
+        fb.textContent = '✓ Correct! ' + item.explanation;
+      } else {
+        btn.classList.add('wrong');
+        fb.className = 'quiz-feedback show no';
+        fb.textContent = '✕ Not quite. ' + item.explanation;
+      }
+
+      document.getElementById('quizScore').textContent = `Score: ${score} / ${quizData.length}`;
+    }
+  </script>
+</body>
+</html>
